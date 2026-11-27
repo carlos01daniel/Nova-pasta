@@ -1,49 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Responsáveis</title>
 </head>
 <body>
-    <p>Nome</p>
-    <input type="text" name="Nome">
+    <h1>Cadastrar Responsável</h1>
+    <form action="/responsavel" method="post">
+        <p>Nome</p>
+        <input type="text" name="nome" required>
 
-    <p>CPF</p>
-    <input type="text" name="CPF">
-    <button type="submit">Cadastro</button>
+        <p>CPF</p>
+        <input type="text" name="cpf" required>
 
-    <h1>Responsaveis Cadastrados</h1>
+        <button type="submit">Cadastro</button>
+    </form>
+
+    <h1>Buscar Responsável</h1>
+    <form action="/responsavel" method="get">
+        <p>Buscar por nome</p>
+        <input type="text" name="busca" value="{{ busca or '' }}">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <h1>Responsáveis Cadastrados</h1>
     <table>
-        <tr>
-            <th>ID RESPONSAVEL</th>
-            <th>NOME</th>
-            <th>CPF</th>
-            <th>BOTÕES</th>
-        </tr>
-
-        <tr>
-            <form action="/alterar" method="post">
-                <td>
-                    <input type="text" value="1">
-                </td>
-
-                <td>
-                    <input type="text" value="111.111.111-11">
-                </td>
-
-                <td>
-                    <input type="text" value="Alex">
-                </td>
-
-                <td>
-                    <a href="/excluir">Excluir</a>
-                    <button type="submit">Alterar</button>
-                </td>
-            </form>
-        </tr>
-
+        <thead>
+            <tr>
+                <th>ID RESPONSAVEL</th>
+                <th>NOME</th>
+                <th>CPF</th>
+                <th>BOTÕES</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for resp in responsaveis or [] %}
+            <tr>
+                <form action="/alterar_responsavel" method="post">
+                    <td>
+                        <input type="text" name="idresponsavel" value="{{ resp.get('idresponsavel') }}" readonly>
+                    </td>
+                    <td>
+                        <input type="text" name="nome" value="{{ resp.get('nome') }}">
+                    </td>
+                    <td>
+                        <input type="text" name="cpf" value="{{ resp.get('cpf') }}">
+                    </td>
+                    <td>
+                        <a href="/excluir_responsavel/{{ resp.get('idresponsavel') }}">Excluir</a>
+                        <button type="submit">Alterar</button>
+                    </td>
+                </form>
+            </tr>
+            {% endfor %}
+        </tbody>
     </table>
-    
 </body>
 </html>
